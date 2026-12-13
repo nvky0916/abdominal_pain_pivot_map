@@ -152,6 +152,8 @@ const PRESETS=[
 const DETAILS = [
   {id:"patho", n:"病態", h:"なぜ痛むのか（詰まる・破れる・捻れる・裂ける・炎症など）"},
   {id:"exam", n:"身体所見", h:"診るべき所見と、その意味（Murphy徴候、陰嚢の診察など）"},
+  {id:"us", n:"エコー所見", h:"どこに当てて何を見るか（壁肥厚・sonographic Murphy、水腎、腹腔内の液体、target sign など）"},
+  {id:"ct", n:"CT所見", h:"単純か造影か、見るべき所見（free air、closed loop、whirl sign、造影不良 など）"},
   {id:"mgmt", n:"初期対応・コンサルト", h:"最初に何をするか、どの科にどのくらい急いで連絡するか"},
   {id:"pit", n:"ピットフォール", h:"見逃しやすい状況、紛らわしい疾患との見分け方"},
 ];
