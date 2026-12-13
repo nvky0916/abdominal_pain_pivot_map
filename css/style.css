@@ -9,8 +9,9 @@
  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#16202C; --muted:#5A6676; --line:#D5DBE3; --wash:#E8ECF1;
  --s0:#2F55D4; --s1:#0B7F86; --s2:#C2256A; --s3:#93700E;
  --t1:#D9302C; --t2:#E07B00; --t3:#8A95A3; --hl:#16202C; --acc:#2F55D4;
- --f-disp:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
- --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+ /* 本文も見出しもヒラギノ角ゴシック（Mac・iPhone・iPad）。ない端末では Noto Sans JP などで代用 */
+ --f-disp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+ --f-body:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
  --blend:multiply; --fa:.10;
 }
