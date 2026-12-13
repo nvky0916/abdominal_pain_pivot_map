@@ -186,6 +186,55 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted);max-width:80ch}
 .hrchk:focus-visible,.hrreset:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 .hrnote{margin:0;font-size:13.5px;font-weight:700;color:var(--t1)}
 
-/* 送信テンプレートのコピーに失敗したときの欄 */
-#tplBox{margin-top:10px}
-#tplBox textarea{width:100%;font:14px/1.6 var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px}
+/* ---- 送信テンプレートのページ ---- */
+/* 左：疾患・軸・説明の入力、右：できあがった文章（広い画面では固定）。スマホでは縦に並ぶ */
+.spage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media (max-width:960px){.spage{grid-template-columns:minmax(0,1fr)}}
+.sform{display:grid;gap:14px;min-width:0}
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;min-width:0}
+.sh{margin:0 0 10px;font:700 15px var(--f-body);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+details.sbox > summary.sh{cursor:pointer;margin:0;display:list-item}
+details.sbox[open] > summary.sh{margin-bottom:10px}
+.spage select,.spage input:not([type=checkbox]),.spage textarea{width:100%;font:15px/1.6 var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px}
+.spage textarea{resize:vertical}
+.spage select:focus,.spage input:focus,.spage textarea:focus{outline:2.5px solid var(--acc);outline-offset:1px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px 14px;margin-top:12px}
+.sgrid label,.slab{display:grid;gap:3px;font-size:12.5px;color:var(--muted);font-weight:700}
+.sgrid .scheck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:500}
+.schip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 12px;font:500 14px/1.6 var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.schip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.saxes{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0}
+@media (max-width:640px){.saxes{grid-template-columns:1fr}.saxes dt{margin-top:4px}}
+.saxes dt{font-size:12.5px;color:var(--muted);padding-top:5px;white-space:nowrap}
+.saxes dd{margin:0;display:flex;flex-wrap:wrap;gap:5px}
+.sx{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 11px;font:500 13.5px/1.5 var(--f-body);cursor:pointer}
+.sx.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.sx.add{background:var(--s1);border-color:var(--s1);color:#fff;font-weight:700}
+.sx.del{border-color:var(--t1);color:var(--t1);text-decoration:line-through;font-weight:700}
+.sx:focus-visible,.schip:focus-visible,.seg3 button:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
+.schg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px}
+.tagadd{color:var(--s1);font-weight:700}
+.tagdel{color:var(--t1);font-weight:700}
+.sfield{display:grid;gap:5px;padding:10px 0;border-top:1px solid var(--line)}
+.sbox > .sfield:nth-child(2){border-top:0;padding-top:0}
+.sfh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.sfh b{font-size:14.5px}
+.seg3{display:inline-flex;background:var(--wash);border-radius:8px;padding:2px;gap:2px}
+.seg3 button{border:none;background:none;color:var(--muted);font:600 12.5px var(--f-body);padding:4px 10px;border-radius:6px;cursor:pointer}
+.seg3 button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+.seg3 button:disabled{opacity:.4;cursor:default}
+.sdelnote{margin:0;font-size:13.5px;color:var(--t1);font-weight:700}
+.scur summary{font-size:12.5px;color:var(--muted);cursor:pointer}
+.scur p{margin:4px 0 0;font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-line;background:var(--wash);border-radius:6px;padding:6px 9px}
+.sout{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:14px 16px 16px;display:grid;gap:10px;min-width:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:960px){.sout{position:static}}
+.sout .sh{margin:0}
+.sout textarea{font-size:13.5px;line-height:1.7;background:var(--wash)}
+.sout .small{margin:0}
+.btn.pri{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.warn{border-color:var(--t1);color:var(--t1)}
+.sq{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:8px}
+.sqi{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.sqi span{flex:1;min-width:0}
+.sqi button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:6px;padding:1px 8px;font:500 12px var(--f-body);cursor:pointer}

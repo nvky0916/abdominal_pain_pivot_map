@@ -41,6 +41,7 @@
   <button role="tab" id="tabA" aria-selected="true">軸を選んでマップ</button>
   <button role="tab" id="tabD" aria-selected="false">疾患を中心にマップ</button>
   <button role="tab" id="tabX" aria-selected="false">疾患の詳しい説明</button>
+  <button role="tab" id="tabS" aria-selected="false">送信テンプレート</button>
  </div>
 
  <!-- モードA：軸を選ぶ操作パネル（ボタンは app.js が並べる） -->
@@ -71,6 +72,9 @@
  </div>
 
  <!-- 3つ目のページ：疾患の詳しい説明（左に疾患の一覧、右に選んだ疾患の説明。中身は app.js が作る） -->
+ <!-- 4つ目のページ：送信テンプレートを作る（中身は send.js が作る） -->
+ <section class="spage" id="sendPage" hidden></section>
+
  <section class="dpage" id="detailPage" hidden>
   <nav class="dlist" aria-label="疾患の一覧">
    <input type="search" id="dsearch" placeholder="疾患を探す" aria-label="疾患を探す">
@@ -102,5 +106,6 @@
 <script src="js/diseases/34_infection.js"></script>
 <script src="js/diseases/41_other.js"></script>
 <script src="js/app.js"></script>
+<script src="js/send.js"></script>
 </body>
 </html>
