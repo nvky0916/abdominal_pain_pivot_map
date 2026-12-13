@@ -1,0 +1,15 @@
+{
+  "name": "腹痛ピボットマップ",
+  "short_name": "腹痛マップ",
+  "description": "急性腹痛を OPQRST の軸で整理するマップ。オフラインでも使える。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F4F6",
+  "theme_color": "#16202C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
