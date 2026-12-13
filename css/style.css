@@ -238,3 +238,6 @@ details.sbox[open] > summary.sh{margin-bottom:10px}
 .sqi{display:flex;gap:8px;align-items:center;font-size:13.5px}
 .sqi span{flex:1;min-width:0}
 .sqi button{border:1px solid var(--line);background:none;color:var(--muted);border-radius:6px;padding:1px 8px;font:500 12px var(--f-body);cursor:pointer}
+.sstyle{display:flex;margin-top:4px}
+.sstyle button{flex:1;padding:6px 8px;font-size:13px}
+.sstyle-note{margin:5px 0 0!important}

@@ -6,6 +6,7 @@
 
    ・疾患と軸は data.js と diseases フォルダから読むので、データを変えれば自動で増える
    ・書きかけの内容は、このブラウザに一時保存される（送ったら「すべて消す」で消す）
+   ・送る文章の1行目に「書き方：…」（そのまま / 整える / 整えて補う）が入る
    ・app.js のあとに読み込む（DIS・AX・CATS・GENRES・DETAIL_LIST・esc などを使う）
    ================================================================ */
 
@@ -43,6 +44,17 @@ function emptyDraft() {
 let draft = emptyDraft();
 try { const s = JSON.parse(localStorage.getItem(SEND_KEY) || "null"); if (s) draft = Object.assign(emptyDraft(), s); } catch (e) { /* 保存できない環境でも動く */ }
 const saveDraft = () => { try { localStorage.setItem(SEND_KEY, JSON.stringify(draft)); } catch (e) { /* 無視 */ } };
+
+/* ---- 書き方の指示（送る文章の1行目）。「すべて消す」でも消えないよう、別に保存する ---- */
+const STYLE_KEY = "pivot-send-style";
+const STYLES = [
+  ["raw", "そのまま", "書き方：そのまま反映"],
+  ["tidy", "整える", "書き方：整えて反映（新しい情報は足さない）"],
+  ["fill", "整えて補う", "書き方：整えて、足りないところは補って反映（補った部分に〔補足〕）"]
+];
+let sendStyle = "fill";
+try { const s = localStorage.getItem(STYLE_KEY); if (STYLES.some(x => x[0] === s)) sendStyle = s; } catch (e) { /* 無視 */ }
+const styleLine = () => STYLES.find(x => x[0] === sendStyle)[2];
 
 /* ---- 1疾患ぶんの文章を作る（TEMPLATE.md の形） ---- */
 function blockText() {
@@ -82,7 +94,10 @@ function blockText() {
   // 新しい疾患は、名前などだけでも送る意味がある。既存の疾患は何か書いたときだけ
   return lines.length > head || isNew ? lines.join("\n") : "";
 }
-const allText = () => [...draft.queue, blockText()].filter(Boolean).join("\n---\n");
+const allText = () => {
+  const body = [...draft.queue, blockText()].filter(Boolean).join("\n---\n");
+  return body ? styleLine() + "\n\n" + body : "";
+};
 
 /* ---- 画面を描く ---- */
 const sendPage = document.getElementById("sendPage");
@@ -162,6 +177,10 @@ function renderSend() {
   const out = allText();
   h += `<aside class="sout">
     <h3 class="sh">送る文章</h3>
+    <div><span class="slab">Claude にどう反映してもらうか</span>
+      <div class="seg3 sstyle" role="group" aria-label="反映のしかた">${STYLES.map(([v, l]) => `<button data-style="${v}" aria-pressed="${sendStyle === v}">${l}</button>`).join("")}</div>
+      <p class="small sstyle-note">${{ raw: "書いたとおりに入れる", tidy: "文章と表記を整える。内容は足さない", fill: "文章を整え、足りないところは一般的な内容で補う。補った部分には〔補足〕が付く" }[sendStyle]}</p>
+    </div>
     ${draft.queue.length ? `<p class="small">送信リスト ${draft.queue.length}件${blockText() ? "＋入力中の1件" : ""}</p>` : ""}
     <textarea id="sOut" readonly rows="14" placeholder="左で疾患を選んで書くと、ここに文章ができる">${esc(out)}</textarea>
     <div class="row">
@@ -223,6 +242,12 @@ function bindSend() {
     window.scrollTo({ top: sendPage.offsetTop - 12 });
   });
   sendPage.querySelectorAll("[data-unq]").forEach(b => b.onclick = () => setDraft(() => { draft.queue.splice(+b.dataset.unq, 1); }));
+
+  sendPage.querySelectorAll("[data-style]").forEach(b => b.onclick = () => {
+    sendStyle = b.dataset.style;
+    try { localStorage.setItem(STYLE_KEY, sendStyle); } catch (e) { /* 無視 */ }
+    renderSend();
+  });
 
   $s("sCopy").onclick = e => {
     const btn = e.currentTarget, text = allText(), ta = $s("sOut");
