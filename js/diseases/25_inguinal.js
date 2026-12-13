@@ -7,5 +7,5 @@
 */
 addDiseases("inguinal", [
 {id:"tes",l:"精巣捻転",n:"精巣捻転",t:1,a:["yng", "male", "sud", "sup", "groin", "vom", "pfirst", "h48", "cont"],k:"思春期男性の下腹部痛、陰嚢を必ず診る",x:"陰嚢診察、カラードプラ"},
-{id:"her",l:"嵌頓ヘルニア",n:"鼠径・大腿ヘルニア嵌頓",t:1,a:["eld", "acu", "sup", "groin", "vom", "pfirst", "nogas", "h48", "cont"],k:"高齢女性の大腿ヘルニアは本人も気づかない",x:"鼠径部の診察、CT"},
+{id:"her",l:"嵌頓ヘルニア",n:"鼠径・大腿ヘルニア嵌頓",t:1,a:["eld", "acu", "sup", "groin", "vom", "pfirst", "nogas", "h48", "cont"],k:"高齢女性の大腿ヘルニアは本人も気づかない",x:"鼠径部の診察、CT",d:{ct:"〔CT読影ガイドより〕\n・【消化管拡張】ヘルニア門でcaliber change\n・【Closed loop】ヘルニア門の外にclosed loop\n・注意：高齢やせ型女性の腸閉塞では閉鎖孔ヘルニア（恥骨筋と外閉鎖筋の間）を探す"}},
 ]);

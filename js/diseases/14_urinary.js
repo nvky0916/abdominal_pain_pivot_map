@@ -6,7 +6,7 @@
      膀胱炎、尿閉、腎膿瘍
 */
 addDiseases("urinary", [
-{id:"uro",l:"尿管結石",n:"尿管結石",t:3,a:["male", "sud", "writhe", "flank", "groin", "vom", "uri", "inter", "rec"],k:"のたうち回る側腹部痛",x:"尿検査、エコー（水腎）、単純CT"},
-{id:"pye",l:"腎盂腎炎",n:"急性腎盂腎炎",t:2,a:["fem", "grad", "flank", "vom", "fev", "uri", "cont"],k:"CVA叩打痛、悪寒戦慄",x:"尿検査・尿培養、エコー（水腎）"},
-{id:"rinf",l:"腎梗塞",n:"腎梗塞",t:2,a:["sud", "flank", "vom", "uri", "h48", "cont", "card"],k:"結石らしくない側腹部痛",x:"LDH著増、造影CT（楔状の造影不良）"},
+{id:"uro",l:"尿管結石",n:"尿管結石",t:3,a:["male", "sud", "writhe", "flank", "groin", "vom", "uri", "inter", "rec"],k:"のたうち回る側腹部痛",x:"尿検査、エコー（水腎）、単純CT",d:{ct:"〔CT読影ガイドより〕\n・【水腎・水尿管】単純CTで尿管を腎盂から膀胱まで追う。閉塞部に高吸収の結石\n・【水腎・水尿管】rim signは結石、comet tail signは静脈石\n・【脂肪織濃度上昇】腎周囲の脂肪織混濁（perinephric stranding）\n・注意：高齢者の初発「尿管結石」はAAA破裂を必ず除外"}},
+{id:"pye",l:"腎盂腎炎",n:"急性腎盂腎炎",t:2,a:["fem", "grad", "flank", "vom", "fev", "uri", "cont"],k:"CVA叩打痛、悪寒戦慄",x:"尿検査・尿培養、エコー（水腎）",d:{ct:"〔CT読影ガイドより〕\n・【腎の造影不良】縞状の造影不良（striated nephrogram）、腎膿瘍\n・【腎の造影不良】気腫性腎盂腎炎：腎実質・周囲のガス（糖尿病）\n・【水腎・水尿管】閉塞＋発熱＝閉塞性腎盂腎炎。緊急ドレナージ\n・注意：単純CTでは所見が乏しい"}},
+{id:"rinf",l:"腎梗塞",n:"腎梗塞",t:2,a:["sud", "flank", "vom", "uri", "h48", "cont", "card"],k:"結石らしくない側腹部痛",x:"LDH著増、造影CT（楔状の造影不良）",d:{ct:"〔CT読影ガイドより〕\n・【腎の造影不良】楔状の造影不良＋cortical rim sign"}},
 ]);

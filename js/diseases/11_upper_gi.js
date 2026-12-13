@@ -16,7 +16,7 @@ addDiseases("upper_gi", [
 /* 上部消化管穿孔*/
 {id:"perf",l:"上部消化管穿孔",n:"上部消化管穿孔",t:1,a:["eld", "sud", "move", "epi", "diff", "shld", "h48", "cont", "smk", "drug"],
  k:"秒単位の発症、板状硬",x:"CT（free air）、立位胸部X線",
- d:{patho:"", exam:"", us:"", ct:"", mgmt:"", pit:""}
+ d:{patho:"", exam:"", us:"", ct:"〔CT読影ガイドより〕\n・【Free air】上腹部・肝周囲に多量。十二指腸球部前壁が多い\n・【Free air】エアウィンドウ（W2000/L−600）で肝表・肝円索裂・胆嚢床・Morrison窩を探す\n・【Free air】後腹膜airだけなら十二指腸の穿孔を考える\n・【腹水】汎発性腹膜炎：腹膜の造影増強、free air、腸管拡張を伴う\n・注意：free airがなくても穿孔は否定できない", mgmt:"", pit:""}
 },
 /* 消化性潰瘍 */
 {id:"pu",l:"消化性潰瘍",n:"消化性潰瘍（非穿孔）",t:3,a:["meal", "burn", "epi", "blood", "rec", "chr", "alc", "smk", "drug"],k:"空腹時痛、黒色便",x:"Hb、内視鏡"},

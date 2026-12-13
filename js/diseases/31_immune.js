@@ -6,6 +6,6 @@
      急性白血病、溶血性貧血、鎌状赤血球症、SLE、結節性多発動脈炎、食物アレルギー、好酸球性腸炎
 */
 addDiseases("immune", [
-{id:"iga",l:"IgA血管炎",n:"IgA血管炎",t:3,a:["yng", "acu", "umb", "vom", "blood", "skin", "inter"],k:"下肢の紫斑、関節痛",x:"尿検査、エコー（腸重積の除外）"},
+{id:"iga",l:"IgA血管炎",n:"IgA血管炎",t:3,a:["yng", "acu", "umb", "vom", "blood", "skin", "inter"],k:"下肢の紫斑、関節痛",x:"尿検査、エコー（腸重積の除外）",d:{ct:"〔CT読影ガイドより〕\n・【腸管壁肥厚】血管炎による壁肥厚（target pattern）"}},
 {id:"hae",l:"遺伝性血管性浮腫",n:"遺伝性血管性浮腫",t:2,a:["yng", "diff", "vom", "skin", "parox", "rec", "fam"],k:"皮膚・喉頭浮腫を伴う反復発作",x:"C4低値、C1インヒビター活性"},
 ]);

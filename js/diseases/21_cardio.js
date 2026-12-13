@@ -7,6 +7,6 @@
 */
 addDiseases("cardio", [
 {id:"mi",l:"心筋梗塞（下壁）",n:"急性心筋梗塞（下壁）",t:1,a:["male", "eld", "acu", "epi", "vom", "syn", "chest", "h48", "cont", "card", "dm", "smk"],k:"心窩部痛＋冷汗。高齢・糖尿病は胸痛を訴えない",x:"12誘導心電図（10分以内）、トロポニン"},
-{id:"aod",l:"大動脈解離",n:"急性大動脈解離",t:1,a:["male", "eld", "sud", "tear", "epi", "flank", "back", "syn", "chest", "h48", "cont", "smk"],k:"移動する痛み、四肢血圧差",x:"造影CT、D-ダイマー、心エコー"},
-{id:"aaa",l:"AAA破裂",n:"腹部大動脈瘤破裂",t:1,a:["male", "eld", "sud", "umb", "flank", "back", "syn", "h48", "cont", "card", "smk"],k:"高齢男性の腰背部痛、結石と誤認しやすい",x:"ベッドサイドエコー（大動脈径≥3cm）"},
+{id:"aod",l:"大動脈解離",n:"急性大動脈解離",t:1,a:["male", "eld", "sud", "tear", "epi", "flank", "back", "syn", "chest", "h48", "cont", "smk"],k:"移動する痛み、四肢血圧差",x:"造影CT、D-ダイマー、心エコー",d:{ct:"〔CT読影ガイドより〕\n・【大動脈】単純：内膜石灰化の内側偏位、三日月状高吸収（壁内血腫）。造影：intimal flap、真腔・偽腔\n・【大動脈】腹部分枝がどちらの腔から出るか、臓器灌流障害\n・注意：腹痛だけで来る解離がある。胸部まで撮影範囲を広げる"}},
+{id:"aaa",l:"AAA破裂",n:"腹部大動脈瘤破裂",t:1,a:["male", "eld", "sud", "umb", "flank", "back", "syn", "h48", "cont", "card", "smk"],k:"高齢男性の腰背部痛、結石と誤認しやすい",x:"ベッドサイドエコー（大動脈径≥3cm）",d:{ct:"〔CT読影ガイドより〕\n・【大動脈】径3cm以上で瘤、5.5cm以上で破裂リスク\n・【後腹膜血腫】左側に多い。切迫破裂：high-attenuating crescent sign、draped aorta sign\n・【活動性出血】後腹膜へ造影剤が漏出\n・注意：単純CTでも診断できる。造影を待たずに血管外科へ"}},
 ]);

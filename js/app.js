@@ -263,10 +263,31 @@ function renderDetailArticle() {
     h += `<div class="sec"><h3>軸が近い疾患</h3>${near.map(o =>
       `<button class="dz" data-detail="${o.x.id}">${dotHTML(o.x)}${esc(o.x.n)}<em>${o.n}軸を共有</em></button>`).join("")}</div>`;
   }
-  h += `<div class="row" style="margin-top:14px"><button class="btn" data-center="${d.id}" style="margin-top:0">疾患を中心にマップで見る →</button></div>`;
+  h += `<div class="row" style="margin-top:14px"><button class="btn" data-center="${d.id}" style="margin-top:0">疾患を中心にマップで見る →</button><button class="btn" id="copyTpl" style="margin-top:0">送信テンプレートをコピー</button></div>
+    <div id="tplBox" hidden><p class="small">コピーできなかったので、下の文字を選んでコピーしてください。</p><textarea id="tplText" readonly rows="12"></textarea></div>`;
   art.innerHTML = h;
   art.querySelectorAll("[data-detail]").forEach(b => b.onclick = () => { state.detailId = b.dataset.detail; renderDetailPage(); window.scrollTo({ top: 0 }); });
   art.querySelectorAll("[data-center]").forEach(b => b.onclick = () => goCenter(b.dataset.center));
+  document.getElementById("copyTpl").onclick = e => copyTemplate(d, e.currentTarget);
+}
+
+/* 送信テンプレート（TEMPLATE.md と同じ形）。疾患名だけを入れてコピーする。
+   中身を書いて Claude とのチャットに送ると、Claude が js/ のファイルに反映する */
+function templateFor(d) {
+  return [`疾患：${d.n}`, "軸に追加：", "軸から外す：", "決め手：", "検査：",
+    ...DETAIL_LIST.map(f => `${f.n.replace("・コンサルト", "").replace(/^(エコー|CT)所見$/, "$1")}：`)].join("\n");
+}
+function copyTemplate(d, btn) {
+  const text = templateFor(d);
+  const fallback = () => {
+    const box = document.getElementById("tplBox"), ta = document.getElementById("tplText");
+    box.hidden = false; ta.value = text; ta.focus(); ta.select();
+  };
+  try {
+    navigator.clipboard.writeText(text)
+      .then(() => { btn.textContent = "コピーしました"; setTimeout(() => { btn.textContent = "送信テンプレートをコピー"; }, 2000); })
+      .catch(fallback);
+  } catch (e) { fallback(); }
 }
 
 function renderDetailPage() {

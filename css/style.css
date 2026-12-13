@@ -185,3 +185,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted);max-width:80ch}
 .hrchk[aria-pressed="true"]::before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 2px var(--t1)}
 .hrchk:focus-visible,.hrreset:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
 .hrnote{margin:0;font-size:13.5px;font-weight:700;color:var(--t1)}
+
+/* 送信テンプレートのコピーに失敗したときの欄 */
+#tplBox{margin-top:10px}
+#tplBox textarea{width:100%;font:14px/1.6 var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px}
